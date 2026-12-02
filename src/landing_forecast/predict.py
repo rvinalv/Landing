@@ -1,6 +1,7 @@
 from functools import lru_cache
 
 import pandas as pd
+import torch
 from chronos import Chronos2Pipeline
 
 from landing_forecast.data.data import load_main
@@ -11,7 +12,7 @@ def load_model():
 
     pipeline = Chronos2Pipeline.from_pretrained(
         "amazon/chronos-2",
-        device_map="cuda"
+        device_map="cuda" if torch.accelerator.is_available() else "cpu"
     )
 
     return pipeline
