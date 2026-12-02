@@ -1,3 +1,5 @@
 __pycache__/
 *.xlsx
 .env
+.ruff_cache/
+*.egg-info/
