@@ -1,7 +1,7 @@
-from landing_forecast.predict import predict
-from landing_forecast.data.data import write_data
 import argparse
 
+from landing_forecast.data.data import write_data
+from landing_forecast.predict import predict
 
 if __name__ == "__main__":
 

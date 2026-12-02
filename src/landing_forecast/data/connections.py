@@ -1,7 +1,7 @@
-from sqlalchemy import create_engine, URL
+from sqlalchemy import URL, create_engine
 from sqlalchemy.engine import Engine
-from landing_forecast.config import get_configs
 
+from landing_forecast.config import get_configs
 
 config = get_configs()
 

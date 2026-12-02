@@ -1,11 +1,15 @@
+import datetime as dt
+
+import pandas as pd
+
 from landing_forecast.data.connections import engine, engine_insert
 from landing_forecast.data.query import (
-    dimdate_query,
     actual_query,
     budget_query,
-    params_query
+    dimdate_query,
+    params_query,
 )
-import pandas as pd
+
 
 def get_params(revid: int) -> dict:
 
@@ -74,7 +78,6 @@ def write_data(df: pd.DataFrame,
                revid: int):
 
     params = get_params(revid)
-    engine_insert = engine_insert
     upload = df.copy()
     upload["shmonth"] = upload["shmonth"].astype("int")
     upload["qty"] = upload["qty"].astype("float")

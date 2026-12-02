@@ -1,7 +1,10 @@
-import pandas as pd
-from landing_forecast.data.data import load_main
 from functools import lru_cache
+
+import pandas as pd
 from chronos import Chronos2Pipeline
+
+from landing_forecast.data.data import load_main
+
 
 @lru_cache
 def load_model():
@@ -37,7 +40,7 @@ def predict(
 
     results["shmonth"] = results["date"].map(mapping_inverse)
     results["shmonth"] = results["shmonth"].astype("int")
-    results["rayvarzid"] = results["rayvarzid"].astype("int")       
+    results["rayvarzid"] = results["rayvarzid"].astype("int")
     results["qty"] = results["predictions"].where(results["predictions"] >= 0, 0)
     results["flag"] = 2
 
