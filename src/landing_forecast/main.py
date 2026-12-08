@@ -24,6 +24,13 @@ if __name__ == "__main__":
     )
 
     parser.add_argument(
+            "--start",
+            type=int,
+            required=True,
+            help="First landing month"
+        )
+    
+    parser.add_argument(
         "--budget",
         action="store_true",
         help="Use budget data only"
@@ -39,5 +46,6 @@ if __name__ == "__main__":
 
     write_data(
         df=final_df,
-        revid=args.revid
+        revid=args.revid,
+        start_month=args.start
     )

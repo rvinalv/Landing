@@ -164,7 +164,7 @@ The application can be executed through its command-line interface.
 Generate a 24-month forecast for a specific revision:
 
 ```bash
-python -m landing_forecast.main --revid 123
+python -m landing_forecast.main --revid 123 --start 140710
 ```
 
 ### Custom Forecast Horizon
@@ -188,6 +188,7 @@ python -m landing_forecast.main --revid 123 --budget
 | Argument | Required | Default | Description |
 |---|---|---|---|
 | `--revid` | Yes | - | Revision ID used to retrieve the input data and parameters. |
+| `--start` | Yes | - | Start month for the landing. |
 | `--forecasts` | No | `24` | Number of months to forecast. |
 | `--budget` | No | `False` | Uses budget data only when enabled. |
 
