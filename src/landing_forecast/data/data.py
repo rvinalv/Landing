@@ -76,7 +76,9 @@ def load_main(revid: int,
 
 def write_data(df: pd.DataFrame,
                revid: int,
-               start_month: int):
+               start_month: int,
+               end_month: int
+               ):
 
     params = get_params(revid)
     upload = df.copy()
@@ -87,7 +89,7 @@ def write_data(df: pd.DataFrame,
     upload['InsertDate'] = dt.date.today().strftime("%Y-%m-%d")
     upload['islast'] = 0
     upload.drop('date', axis=1, inplace = True)
-    upload = upload.loc[upload["shmonth"] >= start_month].reset_index(drop=True)
+    upload = upload.loc[(upload["shmonth"] >= start_month) & (upload["shmonth"] <= end_month)].reset_index(drop=True)
 
     upload.to_sql(
         name = 'NewLanding',
